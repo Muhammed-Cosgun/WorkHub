@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Validation.Domain\Validation.Domain.csproj" />
+    <ProjectReference Include="..\Validation.Modules.Organization\Validation.Modules.Organization.csproj" />
+    <ProjectReference Include="..\Validation.Modules.WorkManagement\Validation.Modules.WorkManagement.csproj" />
+    <ProjectReference Include="..\Validation.Modules.Audit\Validation.Modules.Audit.csproj" />
+    <ProjectReference Include="..\Validation.Modules.Outbox\Validation.Modules.Outbox.csproj" />
+    <ProjectReference Include="..\Validation.Orchestration\Validation.Orchestration.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+  </ItemGroup>
+</Project>

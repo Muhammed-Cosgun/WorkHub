@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup />
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WorkHub.Application.Abstractions\WorkHub.Application.Abstractions.csproj" />
+    <ProjectReference Include="..\Modules\Identity\WorkHub.Identity.Domain\WorkHub.Identity.Domain.csproj" />
+    <ProjectReference Include="..\Modules\Identity\WorkHub.Identity.Application\WorkHub.Identity.Application.csproj" />
+    <ProjectReference Include="..\Modules\Organization\WorkHub.Organization.Domain\WorkHub.Organization.Domain.csproj" />
+    <ProjectReference Include="..\Modules\Organization\WorkHub.Organization.Application\WorkHub.Organization.Application.csproj" />
+    <ProjectReference Include="..\Modules\WorkManagement\WorkHub.WorkManagement.Domain\WorkHub.WorkManagement.Domain.csproj" />
+    <ProjectReference Include="..\Modules\WorkManagement\WorkHub.WorkManagement.Application\WorkHub.WorkManagement.Application.csproj" />
+    <ProjectReference Include="..\Modules\Collaboration\WorkHub.Collaboration.Domain\WorkHub.Collaboration.Domain.csproj" />
+    <ProjectReference Include="..\Modules\Collaboration\WorkHub.Collaboration.Application\WorkHub.Collaboration.Application.csproj" />
+    <ProjectReference Include="..\Modules\Audit\WorkHub.Audit.Contracts\WorkHub.Audit.Contracts.csproj" />
+    <ProjectReference Include="..\Modules\Outbox\WorkHub.Outbox.Application\WorkHub.Outbox.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+</Project>

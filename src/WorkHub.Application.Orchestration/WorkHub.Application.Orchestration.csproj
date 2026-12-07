@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\WorkHub.Application.Abstractions\WorkHub.Application.Abstractions.csproj" />
+    <ProjectReference Include="..\Modules\Identity\WorkHub.Identity.Application\WorkHub.Identity.Application.csproj" />
+    <ProjectReference Include="..\Modules\Organization\WorkHub.Organization.Application\WorkHub.Organization.Application.csproj" />
+    <ProjectReference Include="..\Modules\WorkManagement\WorkHub.WorkManagement.Application\WorkHub.WorkManagement.Application.csproj" />
+    <ProjectReference Include="..\Modules\Collaboration\WorkHub.Collaboration.Application\WorkHub.Collaboration.Application.csproj" />
+    <ProjectReference Include="..\Modules\Audit\WorkHub.Audit.Contracts\WorkHub.Audit.Contracts.csproj" />
+    <ProjectReference Include="..\Modules\Outbox\WorkHub.Outbox.Application\WorkHub.Outbox.Application.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\WorkHub.WorkManagement.Domain\WorkHub.WorkManagement.Domain.csproj" />
+    <ProjectReference Include="..\..\Organization\WorkHub.Organization.Application\WorkHub.Organization.Application.csproj" />
+  </ItemGroup>
+</Project>

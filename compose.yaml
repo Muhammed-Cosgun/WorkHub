@@ -1,0 +1,90 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-workhub}
+      POSTGRES_USER: ${POSTGRES_USER:-workhub}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-workhub-only-change-me}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    networks:
+      app:
+        ipv4_address: 172.30.240.4
+
+  migrate:
+    build:
+      context: .
+      dockerfile: src/WorkHub.Api/Dockerfile
+    entrypoint: ["dotnet"]
+    command: ["/app/migrator/WorkHub.DbMigrator.dll"]
+    environment:
+      ConnectionStrings__WorkHub: Host=postgres;Port=5432;Database=${POSTGRES_DB:-workhub};Username=${POSTGRES_USER:-workhub};Password=${POSTGRES_PASSWORD:-local-workhub-only-change-me}
+    networks:
+      app:
+        ipv4_address: 172.30.240.5
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: src/WorkHub.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      DataProtection__KeyPath: /var/lib/workhub/dp-keys
+      ConnectionStrings__WorkHub: Host=postgres;Port=5432;Database=${POSTGRES_DB:-workhub};Username=${POSTGRES_USER:-workhub};Password=${POSTGRES_PASSWORD:-local-workhub-only-change-me}
+      ForwardedHeaders__KnownProxies__0: 172.30.240.3
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - api-keyring:/var/lib/workhub/dp-keys
+    networks:
+      app:
+        ipv4_address: 172.30.240.2
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: apps/web/Dockerfile
+      target: local-runtime
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:443"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "nginx -t && test -s /usr/share/nginx/html/index.html"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      app:
+        ipv4_address: 172.30.240.3
+
+volumes:
+  postgres-data:
+  api-keyring:
+
+networks:
+  app:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.240.0/24

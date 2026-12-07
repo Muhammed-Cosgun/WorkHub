@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Validation.Modules.Organization\Validation.Modules.Organization.csproj" />
+    <ProjectReference Include="..\Validation.Modules.WorkManagement\Validation.Modules.WorkManagement.csproj" />
+    <ProjectReference Include="..\Validation.Modules.Audit\Validation.Modules.Audit.csproj" />
+    <ProjectReference Include="..\Validation.Modules.Outbox\Validation.Modules.Outbox.csproj" />
+  </ItemGroup>
+</Project>

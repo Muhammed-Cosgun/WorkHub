@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\WorkHub.Collaboration.Domain\WorkHub.Collaboration.Domain.csproj" />
+  </ItemGroup>
+</Project>

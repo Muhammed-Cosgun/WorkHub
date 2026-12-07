@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\WorkHub.Application.Orchestration\WorkHub.Application.Orchestration.csproj" />
+    <ProjectReference Include="..\WorkHub.Persistence\WorkHub.Persistence.csproj" />
+    <ProjectReference Include="..\WorkHub.Background\WorkHub.Background.csproj" />
+    <ProjectReference Include="..\Modules\Identity\WorkHub.Identity.Application\WorkHub.Identity.Application.csproj" />
+    <ProjectReference Include="..\Modules\Organization\WorkHub.Organization.Application\WorkHub.Organization.Application.csproj" />
+    <ProjectReference Include="..\Modules\WorkManagement\WorkHub.WorkManagement.Application\WorkHub.WorkManagement.Application.csproj" />
+    <ProjectReference Include="..\Modules\Collaboration\WorkHub.Collaboration.Application\WorkHub.Collaboration.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>

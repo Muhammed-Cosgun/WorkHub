@@ -1,0 +1,51 @@
+# .NET build output
+**/bin/
+**/obj/
+artifacts/
+TestResults/
+test-results/
+playwright-report/
+
+# IDE and user-local files
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+*.user
+*.suo
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Local CLI state
+.dotnet-cli/
+.nuget/
+.pnpm-store/
+frontend/.pnpm-store/
+
+# Frontend dependencies/build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# ASP.NET Data Protection key material must stay outside source control.
+**/DataProtection-Keys/
+**/dp-keys/
+data-protection-keys/
+!frontend/apps/web/.env.example
+
+# Local certificates/private keys and database artifacts.
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+*.sqlite
+*.sqlite3
+*.db
+*.dump
